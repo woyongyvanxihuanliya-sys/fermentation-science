@@ -16,6 +16,7 @@
   <div class="container">
     <a href="#home" class="logo">🧬 发酵探秘</a>
     <div class="nav-right-group">
+      <button id="sound-toggle" aria-label="音效开关" title="音效开关">🔇</button>
       <button id="theme-toggle" aria-label="切换深色/浅色主题" title="切换主题">🌙</button>
       <button class="hamburger" id="hamburger-btn" aria-label="菜单" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -33,6 +34,7 @@
 
 <!-- ===== 1. Hero 首屏 ===== -->
 <section class="hero" id="home">
+  <canvas id="particles-canvas"></canvas>
   <div class="hero-content">
     <h1>从厨房到实验室，探索发酵的奥秘</h1>
     <p class="subtitle"><span id="typed-subtitle"></span></p>
@@ -104,6 +106,29 @@
           <div class="no-image" style="display:none;">📷 请放置酸奶发酵示意图 (images/yogurt.jpg)</div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 3.5. Three.js 3D 乳酸杆菌 ===== -->
+<section class="section three-section" id="lactobacillus-3d">
+  <div class="container">
+    <div class="section-header">
+      <span class="label">3D可视化</span>
+      <h2>近距离观察：酸奶中的乳酸菌</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="three-layout">
+      <div class="three-text">
+        <p style="color:var(--text-muted);margin-bottom:16px;">
+          拖动鼠标旋转模型，滚轮缩放。切换下方标签查看不同菌种的微观形态。
+        </p>
+        <div class="bacteria-toggle">
+          <button class="toggle-btn active" data-type="coccus">🔵 保加利亚乳杆菌（球菌）</button>
+          <button class="toggle-btn" data-type="bacillus">🟣 嗜热链球菌</button>
+        </div>
+      </div>
+      <div class="three-viewer" id="three-container"></div>
     </div>
   </div>
 </section>
@@ -230,6 +255,56 @@
   </div>
 </section>
 
+<!-- ===== 6.5. 发酵模拟器 ===== -->
+<section class="section" id="simulator">
+  <div class="container">
+    <div class="section-header">
+      <span class="label">交互实验</span>
+      <h2>发酵模拟器：动手试试</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="simulator-card">
+      <div class="sim-controls">
+        <div class="sim-slider-group">
+          <label>🌡 温度：<span id="sim-temp-val">22℃</span></label>
+          <input type="range" id="sim-temp" min="5" max="50" value="22" step="1" />
+          <div class="sim-range-labels"><span>5℃</span><span>50℃</span></div>
+        </div>
+        <div class="sim-slider-group">
+          <label>📅 天数：<span id="sim-days-val">第5天</span></label>
+          <input type="range" id="sim-days" min="1" max="15" value="5" step="1" />
+          <div class="sim-range-labels"><span>1天</span><span>15天</span></div>
+        </div>
+      </div>
+      <div class="sim-display">
+        <div class="sim-jar">
+          <!-- SVG 泡菜坛子 -->
+          <svg viewBox="0 0 100 140" width="100" height="140">
+            <ellipse cx="50" cy="20" rx="18" ry="6" fill="#888" />
+            <rect x="38" y="20" width="24" height="15" rx="3" fill="#999" />
+            <path d="M30,35 Q25,60 28,100 Q30,120 20,130 L80,130 Q70,120 72,100 Q75,60 70,35 Z" fill="#02C39A" id="sim-jar-body" />
+            <ellipse cx="50" cy="35" rx="20" ry="8" fill="rgba(255,255,255,0.2)" />
+          </svg>
+        </div>
+        <div class="sim-metrics">
+          <div class="sim-metric">
+            <span class="sim-label">乳酸含量</span>
+            <span class="sim-value" id="sim-lactic">0.3%</span>
+          </div>
+          <div class="sim-metric">
+            <span class="sim-label">pH值</span>
+            <span class="sim-value" id="sim-ph">6.00</span>
+          </div>
+          <div class="sim-metric">
+            <span class="sim-label">风味状态</span>
+            <span class="sim-value flavor-value" id="sim-flavor">太生</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== 7. 酸奶 vs 泡菜 对比 + 雷达图 ===== -->
 <section class="section" id="comparison">
   <div class="container">
@@ -345,19 +420,31 @@
       <div class="divider"></div>
     </div>
     <div class="stats-grid">
-      <div class="stat-card">
+            <div class="stat-card" id="stat-history">
+      <div class="stat-card" id="stat-industry">
+      <div class="stat-card" id="stat-market">
+      <div class="stat-card" id="stat-iso">
         <div class="stat-number">1500+</div>
         <div class="stat-label">年泡菜历史</div>
       </div>
-      <div class="stat-card">
+            <div class="stat-card" id="stat-history">
+      <div class="stat-card" id="stat-industry">
+      <div class="stat-card" id="stat-market">
+      <div class="stat-card" id="stat-iso">
         <div class="stat-number">220亿</div>
         <div class="stat-label">东坡泡菜产业（元）</div>
       </div>
-      <div class="stat-card">
+            <div class="stat-card" id="stat-history">
+      <div class="stat-card" id="stat-industry">
+      <div class="stat-card" id="stat-market">
+      <div class="stat-card" id="stat-iso">
         <div class="stat-number">1/3</div>
         <div class="stat-label">全国市场份额</div>
       </div>
-      <div class="stat-card">
+            <div class="stat-card" id="stat-history">
+      <div class="stat-card" id="stat-industry">
+      <div class="stat-card" id="stat-market">
+      <div class="stat-card" id="stat-iso">
         <div class="stat-number">ISO</div>
         <div class="stat-label">国际标准制定者</div>
       </div>
@@ -523,6 +610,60 @@
           <tr><td><strong>Gamma</strong></td><td>在线平台</td><td>辅助PPT制作、可视化图表、内容排版</td><td>免费额度 + Pro</td></tr>
         </tbody>
       </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 13.5. 发酵知识小测试 ===== -->
+<section class="section" id="quiz-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="label">知识测试</span>
+      <h2>发酵知识小测试</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="quiz-card">
+      <div class="quiz-question" data-index="0">
+        <p class="quiz-q">1. 酸奶发酵的最佳温度是多少？</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-idx="0">A. 20-25℃</button>
+          <button class="quiz-option" data-idx="1">B. 40-42℃</button>
+          <button class="quiz-option" data-idx="2">C. 60-70℃</button>
+        </div>
+      </div>
+      <div class="quiz-question" data-index="1">
+        <p class="quiz-q">2. 泡菜发酵过程中的主导微生物是什么？</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-idx="0">A. 酵母菌</button>
+          <button class="quiz-option" data-idx="1">B. 乳酸菌</button>
+          <button class="quiz-option" data-idx="2">C. 霉菌</button>
+        </div>
+      </div>
+      <div class="quiz-question" data-index="2">
+        <p class="quiz-q">3. 酸奶的pH值降到多少时，酪蛋白发生凝固？</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-idx="0">A. 7.0</button>
+          <button class="quiz-option" data-idx="1">B. 5.5</button>
+          <button class="quiz-option" data-idx="2">C. 4.6</button>
+        </div>
+      </div>
+      <div class="quiz-question" data-index="3">
+        <p class="quiz-q">4. 泡菜的最佳品尝期通常在发酵后的第几天？</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-idx="0">A. 1-2天</button>
+          <button class="quiz-option" data-idx="1">B. 5-9天</button>
+          <button class="quiz-option" data-idx="2">C. 15天以上</button>
+        </div>
+      </div>
+      <div class="quiz-question" data-index="4">
+        <p class="quiz-q">5. 酸奶发酵必需的两种菌种是什么？</p>
+        <div class="quiz-options">
+          <button class="quiz-option" data-idx="0">A. 大肠杆菌+葡萄球菌</button>
+          <button class="quiz-option" data-idx="1">B. 保加利亚乳杆菌+嗜热链球菌</button>
+          <button class="quiz-option" data-idx="2">C. 酵母菌+乳酸菌</button>
+        </div>
+      </div>
+      <div id="quiz-result"></div>
     </div>
   </div>
 </section>
