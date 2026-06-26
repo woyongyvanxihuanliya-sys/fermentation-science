@@ -40,37 +40,39 @@ export function initScrollAnimations() {
     );
   }
 
-  // 统计卡片数字递增
+  // 统计卡片数字递增（使用 onEnter 回调，避免 fromTo 立即覆盖文本）
   var statCards = gsap.utils.toArray('.stat-card');
   statCards.forEach(function(card) {
     var numberEl = card.querySelector('.stat-number');
     if (!numberEl) return;
 
-    var text = numberEl.textContent || '';
-    var numMatch = text.match(/[\d.]+/);
+    var originalText = numberEl.textContent || '';
+    var numMatch = originalText.match(/[\d.]+/);
     if (!numMatch) return;
 
     var targetNum = parseFloat(numMatch[0]);
-    var suffix = text.replace(numMatch[0], '');
+    var suffix = originalText.replace(numMatch[0], '');
+    var animated = false;
 
-    gsap.fromTo(numberEl,
-      { textContent: 0 },
-      {
-        textContent: targetNum,
-        duration: 2,
-        ease: 'power2.out',
-        snap: { textContent: 1 },
-        scrollTrigger: {
-          trigger: card,
-          start: 'top 85%',
-          toggleActions: 'play none none none',
-        },
-        onUpdate: function() {
-          var val = Math.round(parseFloat(numberEl.textContent || '0'));
-          numberEl.textContent = val + suffix;
-        },
-      }
-    );
+    ScrollTrigger.create({
+      trigger: card,
+      start: 'top 85%',
+      onEnter: function() {
+        if (animated) return;
+        animated = true;
+        numberEl.textContent = '0' + suffix;
+        gsap.to(numberEl, {
+          textContent: targetNum,
+          duration: 2,
+          ease: 'power2.out',
+          snap: { textContent: 1 },
+          onUpdate: function() {
+            var val = Math.round(parseFloat(numberEl.textContent || '0'));
+            numberEl.textContent = val + suffix;
+          },
+        });
+      },
+    });
   });
 }
 
