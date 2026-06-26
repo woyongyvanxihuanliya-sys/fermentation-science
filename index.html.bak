@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI赋能发酵科学：从酸奶与泡菜看微生物的神奇力量</title>
+<style>
+/* ===== 全局变量与基础重置 ===== */
+:root {
+  --primary: #028090;
+  --primary-dark: #016670;
+  --secondary: #00A896;
+  --accent: #02C39A;
+  --accent-light: #e6f9f5;
+  --dark: #1F2937;
+  --dark-light: #374151;
+  --light: #F8FAFC;
+  --white: #ffffff;
+  --gray-100: #F3F4F6;
+  --gray-200: #E5E7EB;
+  --gray-300: #D1D5DB;
+  --gray-400: #9CA3AF;
+  --gray-500: #6B7280;
+  --gray-600: #4B5563;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.06);
+  --shadow-lg: 0 10px 15px rgba(0,0,0,0.08), 0 4px 6px rgba(0,0,0,0.05);
+  --transition: 0.3s ease;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: Calibri, "Microsoft YaHei", "微软雅黑", sans-serif;
+  color: var(--dark);
+  background: var(--light);
+  line-height: 1.7;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: Georgia, SimSun, "宋体", serif;
+  color: var(--dark);
+  line-height: 1.4;
+}
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { color: var(--secondary); }
+
+img { max-width: 100%; height: auto; display: block; }
+
+/* ===== 容器 ===== */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ===== 导航栏 ===== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: rgba(248,250,252,0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(2,128,144,0.1);
+  transition: background var(--transition), box-shadow var(--transition);
+}
+.navbar.scrolled {
+  background: rgba(248,250,252,0.85);
+  box-shadow: var(--shadow);
+}
+.navbar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+.navbar .logo {
+  font-family: Georgia, SimSun, serif;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--primary);
+}
+.navbar .nav-links {
+  display: flex;
+  list-style: none;
+  gap: 32px;
+}
+.navbar .nav-links a {
+  color: var(--dark-light);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color var(--transition);
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+}
+.navbar .nav-links a:hover {
+  color: var(--primary);
+  border-bottom-color: var(--accent);
+}
+
+/* ===== Hero 首屏 ===== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(135deg, #028090 0%, #00A896 40%, #02C39A 70%, #e6f9f5 100%);
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('images/hero-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.3;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(2,128,144,0.15) 0%, transparent 70%);
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  padding: 0 24px;
+}
+.hero h1 {
+  font-size: 2.8rem;
+  color: var(--white);
+  margin-bottom: 16px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.hero .subtitle {
+  font-size: 1.2rem;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 40px;
+}
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-block;
+  padding: 14px 36px;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all var(--transition);
+  font-family: inherit;
+}
+.btn-primary {
+  background: var(--white);
+  color: var(--primary);
+}
+.btn-primary:hover {
+  background: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--white);
+  border: 2px solid rgba(255,255,255,0.7);
+}
+.btn-secondary:hover {
+  background: rgba(255,255,255,0.15);
+  border-color: var(--white);
+  transform: translateY(-2px);
+}
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  animation: bounce 2s infinite;
+}
+.scroll-indicator svg {
+  width: 32px;
+  height: 32px;
+  stroke: rgba(255,255,255,0.7);
+}
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+  40% { transform: translateX(-50%) translateY(-10px); }
+  60% { transform: translateX(-50%) translateY(-4px); }
+}
+
+/* ===== Section 通用 ===== */
+.section {
+  padding: 80px 0;
+}
+.section-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+.section-header .label {
+  display: inline-block;
+  color: var(--primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+.section-header h2 {
+  font-size: 2rem;
+  color: var(--dark);
+  margin-bottom: 12px;
+}
+.section-header .divider {
+  width: 60px;
+  height: 4px;
+  background: var(--accent);
+  border-radius: 2px;
+  margin: 0 auto;
+}
+
+/* ===== 简介区 ===== */
+.intro-text {
+  max-width: 720px;
+  margin: 0 auto 48px;
+  text-align: center;
+  color: var(--gray-600);
+  font-size: 1.05rem;
+}
+.fermentation-icons {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.icon-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 32px 16px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: all var(--transition);
+  cursor: default;
+}
+.icon-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  background: var(--accent-light);
+}
+.icon-card .icon-emoji {
+  font-size: 3rem;
+  margin-bottom: 12px;
+  display: block;
+}
+.icon-card h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.icon-card p {
+  font-size: 0.85rem;
+  color: var(--gray-500);
+}
+
+/* ===== 左右布局 ===== */
+.split-layout {
+  display: flex;
+  align-items: center;
+  gap: 64px;
+}
+.split-layout.reverse {
+  flex-direction: row-reverse;
+}
+.split-text {
+  flex: 1;
+}
+.split-image {
+  flex: 1;
+}
+.split-image .image-placeholder {
+  aspect-ratio: 4/3;
+  background: linear-gradient(135deg, var(--accent-light), var(--gray-100));
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+.split-image .image-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.split-image .image-placeholder .no-image {
+  color: var(--gray-400);
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 24px;
+}
+.split-text h3 {
+  font-size: 1.6rem;
+  color: var(--primary);
+  margin-bottom: 16px;
+}
+.split-text .step-list {
+  list-style: none;
+  counter-reset: step;
+  margin-bottom: 24px;
+}
+.split-text .step-list li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 40px;
+  margin-bottom: 12px;
+  color: var(--gray-600);
+  font-size: 0.95rem;
+}
+.split-text .step-list li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  background: var(--primary);
+  color: var(--white);
+  border-radius: 50%;
+  font-size: 0.8rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.condition-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.tag {
+  display: inline-block;
+  padding: 6px 16px;
+  background: var(--accent-light);
+  color: var(--primary);
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border: 1px solid rgba(2,195,154,0.2);
+}
+
+/* ===== 三列卡片 ===== */
+.cards-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.community-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: all var(--transition);
+}
+.community-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+.community-card .card-badge {
+  padding: 20px 24px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.community-card .card-body {
+  padding: 0 24px 24px;
+}
+.community-card h4 {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+  color: var(--dark);
+}
+.community-card p {
+  font-size: 0.9rem;
+  color: var(--gray-500);
+}
+
+/* ===== 表格 ===== */
+.table-wrapper {
+  overflow-x: auto;
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+}
+thead th {
+  background: var(--primary);
+  color: var(--white);
+  padding: 14px 20px;
+  text-align: left;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+tbody td {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--gray-200);
+  font-size: 0.9rem;
+  color: var(--gray-600);
+}
+tbody tr:last-child td {
+  border-bottom: none;
+}
+tbody tr:hover {
+  background: var(--accent-light);
+}
+tbody tr.highlight {
+  background: rgba(2,195,154,0.1);
+}
+tbody tr.highlight td {
+  font-weight: 500;
+  color: var(--primary);
+}
+
+/* ===== 两列卡片 ===== */
+.cards-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+.safety-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: var(--shadow);
+  border-top: 4px solid var(--accent);
+  transition: all var(--transition);
+}
+.safety-card:hover {
+  box-shadow: var(--shadow-lg);
+}
+.safety-card.yogurt {
+  border-top-color: var(--primary);
+}
+.safety-card h4 {
+  font-size: 1.2rem;
+  color: var(--primary);
+  margin-bottom: 16px;
+}
+.safety-card ul {
+  list-style: none;
+  padding: 0;
+}
+.safety-card ul li {
+  position: relative;
+  padding-left: 28px;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+  color: var(--gray-600);
+}
+.safety-card ul li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--accent);
+  font-weight: bold;
+}
+
+/* ===== 数据统计卡片 ===== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-bottom: 32px;
+}
+.stat-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 32px 20px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: all var(--transition);
+}
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+.stat-card .stat-number {
+  font-family: Georgia, SimSun, serif;
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+.stat-card .stat-label {
+  color: var(--gray-500);
+  font-size: 0.9rem;
+}
+.culture-note {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+  color: var(--gray-600);
+  font-size: 0.95rem;
+}
+
+/* ===== AI画廊 ===== */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.gallery-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: all var(--transition);
+}
+.gallery-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+.gallery-card img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+.gallery-card .gallery-img-placeholder {
+  aspect-ratio: 4/3;
+  background: linear-gradient(135deg, var(--accent-light), var(--gray-100));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray-400);
+  font-size: 0.85rem;
+}
+.gallery-info {
+  padding: 20px;
+}
+.gallery-info h4 {
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+.gallery-info .tool-used {
+  font-size: 0.8rem;
+  color: var(--gray-400);
+  margin-bottom: 10px;
+}
+.gallery-info details {
+  margin-top: 10px;
+}
+.gallery-info details summary {
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--primary);
+  font-weight: 500;
+  padding: 4px 0;
+}
+.gallery-info details .detail-content {
+  margin-top: 8px;
+  padding: 12px;
+  background: var(--gray-100);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  color: var(--gray-600);
+  line-height: 1.6;
+}
+.gallery-info details .detail-content p {
+  margin-bottom: 6px;
+}
+.gallery-info details .detail-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* ===== 视频区 ===== */
+.video-area {
+  max-width: 860px;
+  margin: 0 auto;
+}
+.video-placeholder {
+  aspect-ratio: 16/9;
+  background: var(--dark);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gray-400);
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--shadow-md);
+}
+.video-placeholder svg {
+  width: 64px;
+  height: 64px;
+  stroke: var(--gray-400);
+}
+.video-placeholder p {
+  font-size: 0.95rem;
+}
+.video-meta {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  text-align: center;
+}
+.video-meta .meta-item {
+  background: var(--white);
+  padding: 20px;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+}
+.video-meta .meta-label {
+  font-size: 0.8rem;
+  color: var(--gray-400);
+  margin-bottom: 4px;
+}
+.video-meta .meta-value {
+  font-size: 0.9rem;
+  color: var(--dark);
+  font-weight: 500;
+}
+
+/* ===== 反思区 ===== */
+.reflection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.reflection-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: var(--shadow);
+  transition: all var(--transition);
+}
+.reflection-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+.reflection-card .ref-icon {
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+.reflection-card h4 {
+  font-size: 1.1rem;
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+.reflection-card p {
+  font-size: 0.9rem;
+  color: var(--gray-600);
+}
+
+/* ===== Footer ===== */
+.footer {
+  background: var(--dark);
+  color: var(--gray-300);
+  padding: 48px 0 32px;
+  text-align: center;
+}
+.footer .footer-logo {
+  font-family: Georgia, SimSun, serif;
+  font-size: 1.4rem;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.footer .footer-tagline {
+  color: var(--gray-400);
+  font-size: 0.9rem;
+  margin-bottom: 24px;
+}
+.footer .footer-info {
+  color: var(--gray-500);
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+}
+.footer .footer-disclaimer {
+  color: var(--gray-500);
+  font-size: 0.8rem;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ===== 滚动动画 ===== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: fadeInUp 0.7s ease forwards;
+}
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-in:nth-child(2) { animation-delay: 0.1s; }
+.fade-in:nth-child(3) { animation-delay: 0.2s; }
+.fade-in:nth-child(4) { animation-delay: 0.3s; }
+.fade-in:nth-child(5) { animation-delay: 0.4s; }
+
+/* ===== 响应式：平板/手机 (<= 768px) ===== */
+@media (max-width: 768px) {
+  html { font-size: 15px; }
+
+  .navbar .container {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 12px 16px;
+  }
+  .navbar .nav-links {
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    padding-top: 8px;
+  }
+  .navbar .nav-links a {
+    font-size: 0.85rem;
+  }
+
+  .hero { min-height: 80vh; }
+  .hero h1 { font-size: 2rem; }
+  .hero .subtitle { font-size: 1rem; }
+
+  .section { padding: 48px 0; }
+  .section-header h2 { font-size: 1.6rem; }
+
+  .fermentation-icons {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .split-layout,
+  .split-layout.reverse {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .cards-3,
+  .cards-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .video-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .reflection-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  .btn { width: 200px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 导航栏 ===== -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="#home" class="logo">🧬 发酵探秘</a>
+    <ul class="nav-links">
+      <li><a href="#home">首页</a></li>
+      <li><a href="#principles">发酵原理</a></li>
+      <li><a href="#gallery">AI画廊</a></li>
+      <li><a href="#video">视频中心</a></li>
+      <li><a href="#about">关于</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===== 1. Hero 首屏 ===== -->
+<section class="hero" id="home">
+  <div class="hero-content fade-in">
+    <h1>从厨房到实验室，探索发酵的奥秘</h1>
+    <p class="subtitle">运用AI技术，可视化微生物的神奇力量</p>
+    <div class="hero-buttons">
+      <a href="#intro" class="btn btn-primary">开始探索</a>
+      <a href="#video" class="btn btn-secondary">观看视频</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M7 13l5 5 5-5"/>
+      <path d="M12 8v10"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ===== 2. 什么是发酵？ ===== -->
+<section class="section" id="intro" style="background:var(--white);">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="label">认识发酵</span>
+      <h2>什么是发酵？</h2>
+      <div class="divider"></div>
+    </div>
+    <p class="intro-text fade-in">
+      发酵是一种古老的食品加工技术，指微生物在无氧或低氧条件下分解有机物、产生能量的代谢过程。
+      在食品生产中，乳酸菌、酵母菌等有益微生物将糖类、蛋白质等转化为乳酸、酒精等代谢产物，
+      不仅延长了食物的保存时间，更赋予了独特的风味和口感。从人类文明早期的自然观察，
+      到现代合成生物学与AI辅助优化，发酵科学跨越了数千年的历史，如今正迎来崭新的智能时代。
+    </p>
+    <div class="fermentation-icons">
+      <div class="icon-card fade-in">
+        <span class="icon-emoji">🥛</span>
+        <h4>酸奶</h4>
+        <p>乳酸发酵乳制品</p>
+      </div>
+      <div class="icon-card fade-in">
+        <span class="icon-emoji">🥬</span>
+        <h4>泡菜</h4>
+        <p>自然乳酸发酵蔬菜</p>
+      </div>
+      <div class="icon-card fade-in">
+        <span class="icon-emoji">🥫</span>
+        <h4>酱油</h4>
+        <p>曲霉及耐盐酵母发酵</p>
+      </div>
+      <div class="icon-card fade-in">
+        <span class="icon-emoji">🍞</span>
+        <h4>面包</h4>
+        <p>酵母发酵膨化面团</p>
+      </div>
+      <div class="icon-card fade-in">
+        <span class="icon-emoji">🍺</span>
+        <h4>啤酒</h4>
+        <p>麦芽汁酵母乙醇发酵</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 3. 酸奶发酵原理 ===== -->
+<section class="section" id="yogurt-principle">
+  <div class="container">
+    <div class="split-layout fade-in">
+      <div class="split-text">
+        <span class="label" style="color:var(--primary);font-size:0.85rem;font-weight:600;">发酵原理</span>
+        <h3>酸奶发酵原理</h3>
+        <p style="color:var(--gray-500);margin-bottom:20px;">
+          酸奶发酵是乳酸菌在牛奶中进行同型乳酸发酵的过程。微生物将乳糖转化为乳酸，
+          降低pH值使蛋白质凝固形成半固体凝胶质地，同时产生双乙酰、乙醛等风味物质。
+        </p>
+        <ol class="step-list">
+          <li>牛奶经巴氏杀菌（85℃/30min）灭活杂菌，使乳清蛋白变性</li>
+          <li>冷却至40-42℃，接种保加利亚乳杆菌和嗜热链球菌</li>
+          <li>乳酸菌利用乳糖生成乳酸，体系pH逐渐下降</li>
+          <li>pH降至4.6左右时酪蛋白等电点沉淀，形成凝胶状酸奶</li>
+          <li>快速冷却至4℃终止发酵，后熟12-24小时形成最终风味</li>
+        </ol>
+        <div class="condition-tags">
+          <span class="tag">🌡 温度 40-42℃</span>
+          <span class="tag">⏱ 时间 数小时</span>
+          <span class="tag">🦠 菌种：保加利亚乳杆菌+嗜热链球菌</span>
+          <span class="tag">🔒 密闭环境</span>
+        </div>
+      </div>
+      <div class="split-image">
+        <div class="image-placeholder">
+          <img src="images/yogurt.jpg" alt="酸奶发酵示意图" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+          <div class="no-image" style="display:none;">📷 请放置酸奶发酵示意图 (images/yogurt.jpg)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 4. 泡菜发酵原理 ===== -->
+<section class="section" id="paocai-principle" style="background:var(--white);">
+  <div class="container">
+    <div class="split-layout reverse fade-in">
+      <div class="split-text">
+        <span class="label" style="color:var(--primary);font-size:0.85rem;font-weight:600;">发酵原理</span>
+        <h3>泡菜发酵原理</h3>
+        <p style="color:var(--gray-500);margin-bottom:20px;">
+          泡菜发酵是一种自发乳酸发酵过程，利用蔬菜表面天然附着的乳酸菌在厌氧环境中
+          将糖类转化为乳酸，同时伴随异型乳酸发酵产生乙酸、乙醇等，形成复杂的风味轮廓。
+        </p>
+        <ol class="step-list">
+          <li>新鲜蔬菜清洗切分，加入3%-5%食盐水浸泡创造高渗环境</li>
+          <li>高盐度抑制有害菌，利于耐盐乳酸菌（明串珠菌属）生长</li>
+          <li>初期明串珠菌属启动发酵，产生乳酸、乙酸和CO₂</li>
+          <li>酸度升高后，乳杆菌属（植物乳杆菌等）成为优势菌群</li>
+          <li>体系pH降至3.5-4.0后大部分微生物活动趋缓，风味稳定</li>
+        </ol>
+        <div class="condition-tags">
+          <span class="tag">🧂 盐浓度 3%-5%</span>
+          <span class="tag">🌡 温度 15-20℃</span>
+          <span class="tag">🚫 厌氧环境</span>
+          <span class="tag">📅 周期 数天至数周</span>
+        </div>
+      </div>
+      <div class="split-image">
+        <div class="image-placeholder">
+          <img src="images/paocai.jpg" alt="泡菜发酵示意图" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+          <div class="no-image" style="display:none;">📷 请放置泡菜发酵示意图 (images/paocai.jpg)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 5. 微生物群落演替 ===== -->
+<section class="section" id="community">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="label">群落演替</span>
+      <h2>泡菜中的微生物群落演替</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="cards-3">
+      <div class="community-card fade-in">
+        <div class="card-badge">🦠 初始阶段 (1-2天)</div>
+        <div class="card-body">
+          <h4>变形菌门为主</h4>
+          <p>发酵初期，蔬菜表面携带的各类微生物共同存在。假单胞菌、肠杆菌等好氧菌短暂活跃，消耗残余氧气。明串珠菌属率先启动乳酸发酵，逐步降低环境pH值为后续菌群创造有利条件。</p>
+        </div>
+      </div>
+      <div class="community-card fade-in">
+        <div class="card-badge">🧫 主发酵阶段 (数天至数周)</div>
+        <div class="card-body">
+          <h4>乳酸菌成为优势菌群</h4>
+          <p>随着酸度升高和氧耗尽，乳酸菌（乳杆菌属、魏斯氏菌属、片球菌属等）迅速增殖成为绝对优势菌。有机酸积累抑制腐败菌和致病菌，同时产生大量风味前体物质。</p>
+        </div>
+      </div>
+      <div class="community-card fade-in">
+        <div class="card-badge">🍽 后熟阶段</div>
+        <div class="card-body">
+          <h4>风味进一步复杂化</h4>
+          <p>进入后熟期后，乳酸菌代谢活性减缓，但酶促反应、酯化反应等非微生物过程持续进行。氨基酸与有机酸发生酯化，产生各类芳香酯类化合物，泡菜的整体风味趋于醇厚、层次丰富。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 6. 发酵周期与风味变化 ===== -->
+<section class="section" id="fermentation-cycle" style="background:var(--white);">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="label">发酵指标</span>
+      <h2>发酵周期与风味变化</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="table-wrapper fade-in">
+      <table>
+        <thead>
+          <tr>
+            <th>发酵阶段</th>
+            <th>时间</th>
+            <th>乳酸含量 (g/L)</th>
+            <th>pH值</th>
+            <th>风味特征</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>发酵初期</strong></td>
+            <td>0-2天</td>
+            <td>0.5-2.0</td>
+            <td>5.5-6.5</td>
+            <td>蔬菜原有风味为主，微咸，略带生味</td>
+          </tr>
+          <tr class="highlight">
+            <td><strong>发酵中期（成熟期）⭐</strong></td>
+            <td>3-7天</td>
+            <td>3.0-6.0</td>
+            <td>3.8-4.5</td>
+            <td>酸甜平衡，乳酸香气突出，口感爽脆——最佳品尝期</td>
+          </tr>
+          <tr>
+            <td><strong>发酵后期</strong></td>
+            <td>1-4周</td>
+            <td>5.0-9.0</td>
+            <td>3.2-3.8</td>
+            <td>酸味明显增强，口感趋软，醇厚复杂的陈酿风味</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="text-align:center;margin-top:12px;font-size:0.85rem;color:var(--gray-400);">
+      ⭐ 标记行为最佳品尝期推荐 —— 发酵中期酸度适中、质地爽脆、风味最为均衡
+    </p>
+  </div>
+</section>
+
+<!-- ===== 7. 酸奶 vs 泡菜 对比 ===== -->
+<section class="section" id="comparison">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="label">对比分析</span>
+      <h2>酸奶 vs 泡菜 对比分析</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="table-wrapper fade-in">
+      <table>
+        <thead>
+          <tr>
+            <th>对比维度</th>
+            <th>🥛 酸奶发酵</th>
+            <th>🥬 泡菜发酵</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>核心菌种</strong></td>
+            <td>保加利亚乳杆菌、嗜热链球菌</td>
+            <td>明串珠菌属、乳杆菌属、魏斯氏菌属</td>
+          </tr>
+          <tr>
+            <td><strong>原料</strong></td>
+            <td>鲜牛奶（动物蛋白基质）</td>
+            <td>白菜、萝卜等蔬菜（植物纤维基质）</td>
+          </tr>
+          <tr>
+            <td><strong>发酵温度</strong></td>
+            <td>40-42℃（中温可控）</td>
+            <td>15-20℃（常温自然）</td>
+          </tr>
+          <tr>
+            <td><strong>发酵周期</strong></td>
+            <td>4-8小时（快速）</td>
+            <td>3-30天（缓慢）</td>
+          </tr>
+          <tr>
+            <td><strong>pH终点</strong></td>
+            <td>约 4.2-4.6</td>
+            <td>约 3.2-4.0</td>
+          </tr>
+          <tr>
+            <td><strong>核心产物</strong></td>
+            <td>乳酸、双乙酰、乙醛</td>
+            <td>乳酸、乙酸、乙醇、甘露醇</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 8. 食品安全要点 ===== -->
+<section class="section" id="safety" style="background:var(--white);">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="label">食品安全</span>
+      <h2>食品安全要点</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="cards-2">
+      <div class="safety-card yogurt fade-in">
+        <h4>🥛 酸奶安全要点</h4>
+        <ul>
+          <li>使用经巴氏杀菌的原料奶，杜绝致病菌污染</li>
+          <li>发酵器具严格消毒，接种菌种确保活力充足</li>
+          <li>发酵温度控制在40-42℃，防止杂菌滋生</li>
+          <li>成品4℃冷藏保存，7-14天内食用完毕</li>
+        </ul>
+      </div>
+      <div class="safety-card fade-in">
+        <h4>🥬 泡菜安全要点</h4>
+        <ul>
+          <li>食盐浓度不低于3%，确保对腐败菌的抑制作用</li>
+          <li>全程厌氧环境，蔬菜完全浸没于盐水中</li>
+          <li>避免亚硝酸盐峰值——发酵7-14天后再食用更安全</li>
+          <li>发酵容器清洁无油，取用时使用干净工具</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 9. AI赋能发酵科学 ===== -->
+<section class="section" id="ai-fermentation">
+  <div class="container">
+    <div class="split-layout fade-in">
+      <div class="split-text">
+        <span class="label" style="color:var(--primary);font-size:0.85rem;font-weight:600;">AI × 生命科学</span>
+        <h3>AI赋能发酵科学</h3>
+        <p style="color:var(--gray-600);margin-bottom:16px;font-size:0.95rem;">
+          人工智能正在深刻改变发酵科学与微生物学研究的面貌。从基因组分析到代谢网络建模，
+          AI工具为传统发酵工艺的优化升级提供了前所未有的加速能力。
+        </p>
+        <ul style="list-style:none;padding:0;margin-bottom:20px;">
+          <li style="margin-bottom:12px;padding-left:28px;position:relative;font-size:0.9rem;color:var(--gray-600);">
+            <span style="position:absolute;left:0;top:0;font-weight:bold;color:var(--accent);">▸</span>
+            <strong>MGM大模型：</strong>微生物基因组学大模型可预测菌株代谢功能，辅助筛选优良发酵菌株，实现从"试错法"到"理性设计"的转变。
+          </li>
+          <li style="margin-bottom:12px;padding-left:28px;position:relative;font-size:0.9rem;color:var(--gray-600);">
+            <span style="position:absolute;left:0;top:0;font-weight:bold;color:var(--accent);">▸</span>
+            <strong>抗菌肽AI设计：</strong>利用深度生成模型（如ProteinMPNN、RFdiffusion）从头设计具有抑菌活性的多肽序列，可替代传统化学防腐剂。
+          </li>
+          <li style="margin-bottom:12px;padding-left:28px;position:relative;font-size:0.9rem;color:var(--gray-600);">
+            <span style="position:absolute;left:0;top:0;font-weight:bold;color:var(--accent);">▸</span>
+            <strong>发酵工艺优化：</strong>基于强化学习的发酵条件优化算法，实时调整温度、pH、溶氧参数，实现产量最大化与能耗最小化。
+          </li>
+          <li style="padding-left:28px;position:relative;font-size:0.9rem;color:var(--gray-600);">
+            <span style="position:absolute;left:0;top:0;font-weight:bold;color:var(--accent);">▸</span>
+            <strong>AIGC科学传播：</strong>利用文生图、文生视频等AIGC工具将微观发酵过程可视化，降低公众理解门槛，提升科普传播效力。
+          </li>
+        </ul>
+      </div>
+      <div class="split-image">
+        <div class="image-placeholder">
+          <img src="images/ai-biotech.jpg" alt="AI+生物科技概念图" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+          <div class="no-image" style="display:none;">📷 请放置AI+生物科技概念图 (images/ai-biotech.jpg)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 10. 中国发酵文化 ===== -->
+<section class="section" id="culture" style="background:var(--white);">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="label">文化传承</span>
+      <h2>中国发酵文化</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card fade-in">
+        <div class="stat-number">1500+</div>
+        <div class="stat-label">年泡菜历史</div>
+      </div>
+      <div class="stat-card fade-in">
+        <div class="stat-number">220亿</div>
+        <div class="stat-label">东坡泡菜产业（元）</div>
+      </div>
+      <div class="stat-card fade-in">
+        <div class="stat-number">1/3</div>
+        <div class="stat-label">全国市场份额</div>
+      </div>
+      <div class="stat-card fade-in">
+        <div class="stat-number">ISO</div>
+        <div class="stat-label">国际标准制定者</div>
+      </div>
+    </div>
+    <div class="culture-note fade-in">
+      <p>
+        中国泡菜文化源远流长，早在《诗经》中就有"中田有庐，疆埸有瓜。是剥是菹，献之皇祖"的记载。
+        四川眉山东坡泡菜制作技艺已列入<strong>四川省非物质文化遗产</strong>名录，
+        其以"老坛子"为容器、川盐为辅料，历经千年传承，形成了独特的"东坡泡菜"文化品牌，
+        不仅占据全国泡菜市场三分之一的份额，更主导制定了泡菜国际ISO标准，让中国味道走向世界。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 11. AI画廊 ===== -->
+<section class="section" id="gallery">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="label">AI创作</span>
+      <h2>AI创作画廊</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="gallery-grid">
+      <!-- 作品1 -->
+      <div class="gallery-card fade-in">
+        <div class="gallery-img-placeholder">
+          <img src="images/bacteria.jpg" alt="AI生成的微生物群落图" onerror="this.style.display='none';this.parentElement.textContent='📷 细菌群落图 (images/bacteria.jpg)';">
+        </div>
+        <div class="gallery-info">
+          <h4>微观世界：发酵罐中的乳酸菌群落</h4>
+          <p class="tool-used">工具：即梦AI / Midjourney</p>
+          <details>
+            <summary>📝 最终提示词（展开查看）</summary>
+            <div class="detail-content">
+              <p><strong>最终提示词：</strong>"微观摄影风格的乳酸菌群落，青绿色调，大量球形和杆状细菌密集分布，液态环境中有机酸分子半透明漂浮，景深效果，科学插图风格，8K分辨率，柔和漫射光"</p>
+            </div>
+          </details>
+          <details>
+            <summary>🔄 提示词迭代记录</summary>
+            <div class="detail-content">
+              <p><strong>第1版：</strong>"细菌图片，微观" —— 结果过于卡通，缺乏科学性</p>
+              <p><strong>第2版：</strong>"显微镜下的乳酸菌，写实风格" —— 颜色单一，构图平淡</p>
+              <p><strong>第3版（最终）：</strong>加入青绿色调、景深、科学插图风格等限定词</p>
+            </div>
+          </details>
+        </div>
+      </div>
+      <!-- 作品2 -->
+      <div class="gallery-card fade-in">
+        <div class="gallery-img-placeholder">
+          <img src="images/yogurt.jpg" alt="AI生成的酸奶发酵图" onerror="this.style.display='none';this.parentElement.textContent='📷 酸奶发酵图 (images/yogurt.jpg)';">
+        </div>
+        <div class="gallery-info">
+          <h4>酸奶发酵：从牛奶到凝固的艺术</h4>
+          <p class="tool-used">工具：LiblibAI / Stable Diffusion</p>
+          <details>
+            <summary>📝 最终提示词（展开查看）</summary>
+            <div class="detail-content">
+              <p><strong>最终提示词：</strong>"一杯新鲜凝固的希腊酸奶，表面光滑莹润，奶白色调纯净自然，旁边散落新鲜蓝莓和薄荷叶，木质桌面，自然光从侧面照亮，食物摄影风格，高对比度，暖色调"</p>
+            </div>
+          </details>
+          <details>
+            <summary>🔄 提示词迭代记录</summary>
+            <div class="detail-content">
+              <p><strong>第1版：</strong>"酸奶" —— AI生成偏饮料类图像，不准确</p>
+              <p><strong>第2版：</strong>增加"凝固、希腊酸奶"等具体品类限定</p>
+              <p><strong>第3版（最终）：</strong>加入场景、光线、摄影风格描述提升画面质感</p>
+            </div>
+          </details>
+        </div>
+      </div>
+      <!-- 作品3 -->
+      <div class="gallery-card fade-in">
+        <div class="gallery-img-placeholder">
+          <img src="images/paocai.jpg" alt="AI生成的泡菜发酵图" onerror="this.style.display='none';this.parentElement.textContent='📷 泡菜发酵图 (images/paocai.jpg)';">
+        </div>
+        <div class="gallery-info">
+          <h4>泡菜坛：发酵中的微生物交响曲</h4>
+          <p class="tool-used">工具：可灵AI / DALL·E 3</p>
+          <details>
+            <summary>📝 最终提示词（展开查看）</summary>
+            <div class="detail-content">
+              <p><strong>最终提示词：</strong>"中国传统陶制泡菜坛，剖面视图显示内部浸泡在红色辣椒盐水中的白菜萝卜，周围环绕微小的气泡上升，坛沿水槽清晰可见，暖黄灯光下厨房场景，美食摄影，浓郁的四川风味感"</p>
+            </div>
+          </details>
+          <details>
+            <summary>🔄 提示词迭代记录</summary>
+            <div class="detail-content">
+              <p><strong>第1版：</strong>"泡菜" —— 生成结果偏韩国泡菜（kimchi）风格</p>
+              <p><strong>第2版：</strong>明确"中国泡菜、陶坛、剖面"等限定</p>
+              <p><strong>第3版（最终）：</strong>增加气泡动态、灯光、地域风格描述</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 12. 视频中心 ===== -->
+<section class="section" id="video" style="background:var(--white);">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="label">视频演示</span>
+      <h2>AI视频：发酵原理动态呈现</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="video-area fade-in">
+      <div class="video-placeholder" id="video-container">
+        <!-- 尝试加载视频，如果失败显示占位提示 -->
+        <video controls style="width:100%;height:100%;border-radius:var(--radius);display:none;" id="ferm-video">
+          <source src="video/fermentation.mp4" type="video/mp4">
+        </video>
+        <div id="video-placeholder-content" style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="64" height="64">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+            <circle cx="12" cy="12" r="10"/>
+          </svg>
+          <p style="font-size:1rem;">📹 请放置视频文件 (video/fermentation.mp4)</p>
+          <p style="font-size:0.8rem;color:var(--gray-500);">支持 MP4 格式 · 建议 1080p 分辨率 · H.264 编码</p>
+        </div>
+      </div>
+      <div class="video-meta">
+        <div class="meta-item">
+          <div class="meta-label">制作工具</div>
+          <div class="meta-value">可灵AI / Runway Gen-3</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">核心提示词</div>
+          <div class="meta-value">"乳酸菌在牛奶中分裂繁殖的微观动画，pH指示剂颜色渐变，3D科学可视化"</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">创作过程</div>
+          <div class="meta-value">文生图 → 图生视频 → 剪映编辑 → AI配音</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 13. AIGC工具清单 ===== -->
+<section class="section" id="tools">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="label">工具清单</span>
+      <h2>AIGC工具使用清单</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="table-wrapper fade-in">
+      <table>
+        <thead>
+          <tr>
+            <th>工具名称</th>
+            <th>版本</th>
+            <th>用途</th>
+            <th>费用</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>DeepSeek</strong></td>
+            <td>V3 / R1</td>
+            <td>科普文案撰写、提示词优化、内容润色与校对</td>
+            <td>免费 + 付费API</td>
+          </tr>
+          <tr>
+            <td><strong>即梦AI</strong></td>
+            <td>最新版</td>
+            <td>AI图像生成——微生物群落、发酵过程示意图</td>
+            <td>每日免费额度 + 会员</td>
+          </tr>
+          <tr>
+            <td><strong>LiblibAI</strong></td>
+            <td>在线平台</td>
+            <td>Stable Diffusion在线生图，LoRA模型调用</td>
+            <td>免费额度 + 按量付费</td>
+          </tr>
+          <tr>
+            <td><strong>可灵AI</strong></td>
+            <td>Kling 1.6</td>
+            <td>AI视频生成——发酵过程动态演示</td>
+            <td>免费额度 + 会员</td>
+          </tr>
+          <tr>
+            <td><strong>剪映</strong></td>
+            <td>专业版</td>
+            <td>视频后期剪辑、字幕生成、AI配音合成</td>
+            <td>免费 + 部分功能付费</td>
+          </tr>
+          <tr>
+            <td><strong>Gamma</strong></td>
+            <td>在线平台</td>
+            <td>辅助PPT制作、可视化图表、内容排版</td>
+            <td>免费额度 + Pro</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 14. 反思与展望 ===== -->
+<section class="section" id="reflection" style="background:var(--white);">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="label">思考</span>
+      <h2>反思与展望</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="reflection-grid">
+      <div class="reflection-card fade-in">
+        <div class="ref-icon">🤖</div>
+        <h4>AI赋能价值</h4>
+        <p>AI工具在本项目中发挥了三重价值：一是通过AIGC将抽象的微生物发酵过程转化为直观的视觉图像和动态视频，显著降低了科学认知门槛；二是DeepSeek等大语言模型辅助完成了高质量科普文案的撰写与迭代优化；三是AI辅助的数据可视化使发酵周期、菌群演替等复杂信息一目了然。AI不是替代科学，而是放大科学传播的效能。</p>
+      </div>
+      <div class="reflection-card fade-in">
+        <div class="ref-icon">⚖️</div>
+        <h4>伦理与合规</h4>
+        <p>使用AIGC工具时需遵守以下原则：所有AI生成图像应标注来源工具，避免学术不端；科普内容须经过专业知识核验，确保信息准确性；尊重知识产权，使用合规授权的AI平台和模型；视频素材如包含人物则需获得肖像授权。"AI辅助生成"的声明应贯穿始终，保持透明可信。</p>
+      </div>
+      <div class="reflection-card fade-in">
+        <div class="ref-icon">🔭</div>
+        <h4>未来展望</h4>
+        <p>展望未来，AI与发酵科学的融合将更加深入：AI驱动的高通量菌株筛选将大幅缩短育种周期；数字孪生发酵系统可实现全流程虚拟仿真与实时优化；大语言模型结合知识图谱将为传统酿造技艺的数字化传承提供新路径。在合成生物学与AI交汇的时代，人类对微生物世界的理解与驾驭能力将迈向全新高度。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 15. Footer ===== -->
+<footer class="footer" id="about">
+  <div class="container">
+    <div class="footer-logo">🧬 发酵探秘</div>
+    <p class="footer-tagline">从厨房到实验室，探索微生物的神奇力量</p>
+    <p class="footer-info">人工智能通识教育 &nbsp;|&nbsp; 生物技术专业 &nbsp;|&nbsp; 2026年6月</p>
+    <p class="footer-disclaimer">⚠️ 本网站部分内容由AI辅助生成，科普信息仅供参考学习之用。</p>
+  </div>
+</footer>
+
+<!-- ===== 视频自动检测 ===== -->
+<script>
+(function() {
+  var video = document.getElementById('ferm-video');
+  var placeholder = document.getElementById('video-placeholder-content');
+  if (!video || !placeholder) return;
+  // 检测视频是否有可播放的源
+  video.addEventListener('loadedmetadata', function() {
+    video.style.display = 'block';
+    placeholder.style.display = 'none';
+  });
+  video.addEventListener('error', function() {
+    video.style.display = 'none';
+    placeholder.style.display = 'flex';
+  });
+  // 触发检测：尝试加载
+  video.load();
+})();
+</script>
+
+<!-- ===== 导航栏滚动效果 ===== -->
+<script>
+(function() {
+  var navbar = document.getElementById('navbar');
+  if (!navbar) return;
+  window.addEventListener('scroll', function() {
+    if (window.scrollY > 50) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
