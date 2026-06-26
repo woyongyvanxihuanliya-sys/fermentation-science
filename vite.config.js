@@ -5,7 +5,7 @@ export default defineConfig({
   // 如果部署到 username.github.io/repo-name/，需要设置为 '/repo-name/'
   base: './',
   build: {
-    outDir: 'dist',
+    outDir: 'docs',
     assetsDir: 'assets',
     // 确保资源路径为相对路径
     assetsInlineLimit: 4096,
